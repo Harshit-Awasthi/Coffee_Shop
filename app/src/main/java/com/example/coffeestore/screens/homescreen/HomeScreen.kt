@@ -49,6 +49,7 @@ fun HomeScreen(){
         {
 
             Text(text="Location",color=Color.Gray, fontSize = 16.sp)
+
             Spacer(modifier = Modifier.height(height = 4.dp))
             Row(
                 verticalAlignment = Alignment.CenterVertically
@@ -61,6 +62,8 @@ fun HomeScreen(){
                     contentDescription = "Change location",
                     tint=Color.White)
             }
+            Spacer(modifier = Modifier.height(40.dp))
+            MySearchBar()
         }
     }
 
