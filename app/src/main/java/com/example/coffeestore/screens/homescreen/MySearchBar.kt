@@ -12,6 +12,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,17 +42,27 @@ fun MySearchBar()
         TextField(
             value=searchText,
             onValueChange = {searchText=it},
-            placeholder = {Text(text = "Search Coffee")},
+            placeholder = {Text(text = "Search Coffee", color = Color.LightGray)},
             leadingIcon = {
                 Icon(
                     painter = painterResource(R.drawable.regular_outline_search),
                     contentDescription = "Search icon",
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(20.dp),
+                    tint = Color.White
                 )
             },
             shape = RoundedCornerShape(topStart = 16.dp, topEnd = 0.dp, bottomStart = 16.dp, bottomEnd = 0.dp),
             singleLine = true,
-            modifier = Modifier.weight(weight = 1f).height(height = 56.dp)
+            modifier = Modifier.weight(weight = 1f).height(height = 56.dp),
+            colors = TextFieldDefaults.colors(
+                unfocusedContainerColor = Color(0xFF2A2A2A),
+                focusedContainerColor = Color(0xFF422A24),
+                focusedIndicatorColor= Color.Transparent,
+                unfocusedIndicatorColor= Color.Transparent,
+                cursorColor = Color.LightGray,
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.LightGray
+            )
         )
 
         Spacer(modifier=Modifier.width(4.dp))
